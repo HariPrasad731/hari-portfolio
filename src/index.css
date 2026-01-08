@@ -4,3 +4,50 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== HERO MARQUEE TEXT ===== */
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: 'Anton', 'Bebas Neue', sans-serif;
+  font-size: clamp(90px, 14vw, 240px);
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(190, 255, 0, 0.14); /* ↓ darker */
+}
+
+.marquee-left,
+.marquee-right {
+  width: 200%;
+}
+
+/* LEFT → RIGHT */
+.marquee-left {
+  animation: marqueeLeft 38s linear infinite;
+}
+
+/* RIGHT → LEFT */
+.marquee-right {
+  animation: marqueeRight 38s linear infinite;
+}
+
+@keyframes marqueeLeft {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
